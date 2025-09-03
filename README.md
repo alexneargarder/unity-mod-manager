@@ -1,9 +1,5 @@
-# unity-mod-manager
-This mod adds modding support for games created on Unity engine.
-
-[**Home page**](https://www.nexusmods.com/site/mods/21)
-
-[**Dropbox**](https://www.dropbox.com/s/wz8x8e4onjdfdbm/UnityModManager.zip?dl=1)
+# UMMLoader
+UMMLoader is a plugin loader for BepInEx that can load [Unity Mod Manager](https://www.nexusmods.com/site/mods/21) mods. It's forked from the [the original Unity Mod Manager repo](https://github.com/newman55/unity-mod-manager/), with a few changes to work with BepInEx.
 
 ### Libraries used in the project.
 - [Harmony](https://github.com/pardeike/Harmony/wiki/Utilities)
