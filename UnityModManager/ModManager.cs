@@ -120,11 +120,6 @@ namespace UnityModManagerNet
             unityVersion = ParseVersion(Application.unityVersion);
             Logger.Log($"Unity Engine: {unityVersion}.");
 
-            if (!Assembly.GetExecutingAssembly().Location.Contains($"Managed{Path.DirectorySeparatorChar}UnityModManager"))
-            {
-                Logger.Error($"Duplicate files found {Assembly.GetExecutingAssembly().Location}. The UnityModManager folder must be located only in \\Game\\*Data\\Managed\\ directory. This folder is created automatically after installation via UnityModManager.exe.");
-            }
-
             Config = GameInfo.Load();
             if (Config == null)
             {
@@ -138,23 +133,9 @@ namespace UnityModManagerNet
             Params = Param.Load();
             InstallerParams = InstallerParam.Load();
 
-            modsPath = Path.Combine(Environment.CurrentDirectory, Config.ModsDirectory);
-            if (!Directory.Exists(modsPath))
-            {
-                var modsPath2 = Path.Combine(Path.GetDirectoryName(Environment.CurrentDirectory), Config.ModsDirectory);
-
-                if (Directory.Exists(modsPath2))
-                {
-                    modsPath = modsPath2;
-                }
-                else
-                {
-                    Directory.CreateDirectory(modsPath);
-                }
-            }
+            modsPath = Path.Combine( Path.GetDirectoryName( Assembly.GetExecutingAssembly().Location ), "../../../UMM/Mods" );
 
             Logger.Log($"Mods path: {modsPath}.");
-            OldModsPath = modsPath;
 
             KeyBinding.Initialize();
 
