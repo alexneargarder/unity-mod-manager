@@ -133,56 +133,14 @@ namespace UnityModManagerNet
             Params = Param.Load();
             InstallerParams = InstallerParam.Load();
 
-            modsPath = Path.Combine( Path.GetDirectoryName( Assembly.GetExecutingAssembly().Location ), "../../../UMM/Mods" );
+            var pluginDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            modsPath = Path.GetFullPath(Path.Combine(pluginDir, "../../../UMM/Mods"));
 
             Logger.Log($"Mods path: {modsPath}.");
 
             KeyBinding.Initialize();
 
-            AppDomain.CurrentDomain.AssemblyResolve += CurrentDomain_AssemblyResolve;
-
             return true;
-        }
-
-        private static Assembly CurrentDomain_AssemblyResolve(object sender, ResolveEventArgs args)
-        {
-            var assembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.FullName == args.Name);
-            if (assembly != null)
-            {
-                return assembly;
-            }
-
-            string filename = null;
-            if (args.Name.StartsWith("0Harmony12"))
-            {
-                filename = "0Harmony12.dll";
-            }
-            else if (args.Name.StartsWith("0Harmony, Version=1.") || args.Name.StartsWith("0Harmony-1.2"))
-            {
-                filename = "0Harmony-1.2.dll";
-            }
-            else if (args.Name.StartsWith("0Harmony, Version=2."))
-            {
-                filename = "0Harmony.dll";
-            }
-
-            if (filename != null)
-            {
-                string filepath = Path.Combine(Path.GetDirectoryName(typeof(UnityModManager).Assembly.Location), filename);
-                if (File.Exists(filepath))
-                {
-                    try
-                    {
-                        return Assembly.LoadFile(filepath);
-                    }
-                    catch (Exception e)
-                    {
-                        Logger.Error(e.ToString());
-                    }
-                }
-            }
-
-            return null;
         }
 
         public static void Start()
