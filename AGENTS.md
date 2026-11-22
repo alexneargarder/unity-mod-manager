@@ -2,6 +2,8 @@
 
 Fork of [Unity Mod Manager](https://github.com/newman55/unity-mod-manager) reduced to the loader. [RocketLib](https://github.com/Gorzontrok/RocketLib), [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker) and the mods compile against `UnityModManager.dll`, so removing or changing a public member breaks mods already built.
 
+Broforce loader work belongs on `master`, and its pull requests target it; the `UMMLoader` branch is a separate BepInEx plugin loader for Unity Mod Manager mods.
+
 ## Build
 
 - `dotnet build UnityModManager.sln`, after putting the gitignored `lib/UnityEngine.dll` and `lib/UnityEngine.UI.dll` in place.
@@ -42,12 +44,21 @@ Fork of [Unity Mod Manager](https://github.com/newman55/unity-mod-manager) reduc
 ## Logs
 
 - **UMM log** (UMM's and every mod logger's output): `UMM/Core/Log.txt` in the r2modman profile the game ran with, under `%AppData%\r2modmanPlus-local\Broforce\profiles\<profile>\` on Windows and `~/.config/r2modmanPlus-local/Broforce/profiles/<profile>/` on Linux.
-- **Unity player log** (the engine's log from process start, rotated each launch): read it when the UMM log is missing, for engine errors and for native crashes. Windows `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\output_log.txt`; native Linux `~/.config/unity3d/Free Lives/Broforce/Player.log`; Proton `<Steam library>/steamapps/compatdata/274190/pfx/drive_c/users/steamuser/AppData/LocalLow/Free Lives/Broforce/output_log.txt`.
+- **Unity player log** (the engine's log from process start, overwritten each launch): read it when the UMM log is missing, for engine errors and for native crashes. Windows `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\output_log.txt`; native Linux `~/.config/unity3d/Free Lives/Broforce/Player.log`; Proton `<Steam library>/steamapps/compatdata/274190/pfx/drive_c/users/steamuser/AppData/LocalLow/Free Lives/Broforce/output_log.txt`.
+
+## In-game testing
+
+- Before reporting a game run, account for every crash, error and exception its log holds: trace it to its cause in source, or show it in a vanilla or default-branch run of the same steps.
+- Never crash the game on purpose, or drive it with a load normal play doesn't produce.
 
 ## Code style
 
 - Comment only a genuinely complex algorithm or an engine or runtime gotcha the code can't show: at most two lines, at the point of use, never wrapped to a column width. No labels, rationale, ordering or coupling notes, contracts, restatements, deletions or history; keep existing label comments.
 - No doc blocks on files, classes, methods or fields, except a one-sentence XML `///` comment on a public API another project calls.
+
+## Commits
+
+- A commit is one subject line with no body: an imperative verb first, naming at most its two largest changes, with no trailing period.
 
 ## Changelogs
 
