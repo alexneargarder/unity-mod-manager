@@ -39,12 +39,12 @@ Broforce loader work belongs on `master`, and its pull requests target it; the `
 - `UnityEngine.Debug.Log` output never reaches `Log.txt`, only the Unity player log, the sole trace when startup aborts and the UI never spawns.
 - Loader code logs through the static `UnityModManager.Logger` (`[Manager]` prefix), per-mod messages through `ModEntry.Logger` (`[<Id>]` prefix).
 - Every logged line is mirrored to `Console.WriteLine`; `NativeLog` writes only there.
-- Lines are buffered and written to `Log.txt` only from the `UI` object's `LateUpdate` and on exit: nothing is written before the UI spawns, and lines logged just before a hard crash can be lost, so read the Unity player log then; UMM deletes the old `Log.txt` when it initializes, so a `Log.txt` dated before the launch means UMM never loaded that run.
+- Lines are buffered and written to `Log.txt` only from the `UI` object's `LateUpdate` and on exit: nothing is written before the UI spawns, and lines logged just before a hard crash can be lost; UMM deletes the old `Log.txt` when it initializes, so a `Log.txt` dated before the launch means UMM never loaded that run.
 
 ## Logs
 
 - **UMM log** (UMM's and every mod logger's output): `UMM/Core/Log.txt` in the r2modman profile the game ran with, under `%AppData%\r2modmanPlus-local\Broforce\profiles\<profile>\` on Windows and `~/.config/r2modmanPlus-local/Broforce/profiles/<profile>/` on Linux.
-- **Unity player log** (the engine's log from process start, overwritten each launch): read it when the UMM log is missing, for engine errors and for native crashes. Windows `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\output_log.txt`; native Linux `~/.config/unity3d/Free Lives/Broforce/Player.log`; Proton `<Steam library>/steamapps/compatdata/274190/pfx/drive_c/users/steamuser/AppData/LocalLow/Free Lives/Broforce/output_log.txt`.
+- **Unity player log** (the engine's log from process start, overwritten each launch): read it when the UMM log is missing or doesn't record the failure being traced. Windows `%USERPROFILE%\AppData\LocalLow\Free Lives\Broforce\output_log.txt`; native Linux `~/.config/unity3d/Free Lives/Broforce/Player.log`; Proton `<Steam library>/steamapps/compatdata/274190/pfx/drive_c/users/steamuser/AppData/LocalLow/Free Lives/Broforce/output_log.txt`.
 
 ## In-game testing
 
@@ -54,7 +54,7 @@ Broforce loader work belongs on `master`, and its pull requests target it; the `
 ## Code style
 
 - Comment only a genuinely complex algorithm or an engine or runtime gotcha the code can't show: at most two lines, at the point of use, never wrapped to a column width. No labels, rationale, ordering or coupling notes, contracts, restatements, deletions or history; keep existing label comments.
-- No doc blocks on files, classes, methods or fields, except a one-sentence XML `///` comment on a public API another project calls.
+- No doc blocks, except a one-sentence XML `///` comment on a public API another project calls.
 
 ## Commits
 
