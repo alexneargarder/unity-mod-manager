@@ -1,7 +1,7 @@
 {
     "name": "UMM",
     "version_number": "1.1.0",
-    "website_url": "https://github.com/alexneargarder/unity-mod-manager",
+    "website_url": "https://github.com/Broforce-Modding/unity-mod-manager",
     "description": "A mod loader for loading UMM mods",
     "dependencies": []
 }

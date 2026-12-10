@@ -1,6 +1,6 @@
 # Unity Mod Manager (Broforce fork)
 
-Fork of [Unity Mod Manager](https://github.com/newman55/unity-mod-manager) reduced to the loader. [RocketLib](https://github.com/Gorzontrok/RocketLib), [Bro-Maker](https://github.com/Gorzontrok/Bro-Maker) and the mods compile against `UnityModManager.dll`, so removing or changing a public member breaks mods already built.
+Fork of [Unity Mod Manager](https://github.com/newman55/unity-mod-manager) reduced to the loader. [RocketLib](https://github.com/Broforce-Modding/RocketLib), [Bro-Maker](https://github.com/Broforce-Modding/Bro-Maker) and the mods compile against `UnityModManager.dll`, so removing or changing a public member breaks mods already built.
 
 Broforce loader work belongs on `master`, and its pull requests target it; the `UMMLoader` branch is a separate BepInEx plugin loader for Unity Mod Manager mods.
 

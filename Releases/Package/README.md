@@ -3,7 +3,7 @@ This is a fork of [Unity Mod Manager](https://github.com/newman55/unity-mod-mana
 
 **Note:** This version of UMM does not provide a program for installing mods or UMM itself. To install UMM or UMM mods, you must use [r2modman](https://github.com/ebkr/r2modmanPlus) or another Thunderstore compatible mod manager.
 
-[Source Code](https://github.com/alexneargarder/unity-mod-manager)
+[Source Code](https://github.com/Broforce-Modding/unity-mod-manager)
 
 ### Libraries used in the project.
 - [Harmony](https://github.com/pardeike/Harmony/wiki/Utilities)
